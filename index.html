@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src https://formspree.io; form-action 'none'; base-uri 'none'; frame-ancestors 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cloud.umami.is 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src https://formspree.io https://gateway.umami.is; form-action 'none'; base-uri 'none'; frame-ancestors 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#f9fbfa">
@@ -51,6 +51,7 @@
 </dialog>
 
 <script src="site.js" defer></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="33e4e241-113f-42cd-99c7-b0f43d652655"></script>
 </head>
 <body>
 
@@ -302,7 +303,7 @@
   </div>
   <div class="container foot">
     <img src="assets/nexloom-logo-sm.png" width="289" height="192" alt="NexLoom: weaving intelligent workflows">
-    <p>&copy; NexLoom. Early draft, shared for review.</p>
+    <p>&copy; NexLoom. Early draft, shared for review. We count visits with anonymous, cookie-free statistics (country and time on page); no personal data.</p>
   </div>
 </footer>
 

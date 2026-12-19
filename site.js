@@ -137,15 +137,14 @@
       const ctl = new AbortController()
       const timer = setTimeout(() => ctl.abort(), 20000)                                  // never hang on "Sending..."
       try {
-        // Web3Forms access key: public by design (it only allows sending to the mailbox it was created for)
-        const res = await fetch('https://api.web3forms.com/submit', {
+        // Formspree endpoint: public by design (it only delivers to the mailbox it was created for)
+        const res = await fetch('https://formspree.io/f/mkjbvazp', {
           method: 'POST',
           signal: ctl.signal,
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ access_key: '0c86b515-82c9-46f6-a6b1-70353e8b0199', subject: 'NexLoom pilot inquiry from ' + v.name, from_name: 'NexLoom website', name: v.name, email: v.email, mobile: v.phone, company_size: v.size, business_problem: v.problem }),
+          body: JSON.stringify({ _subject: 'NexLoom pilot inquiry from ' + v.name, name: v.name, email: v.email, mobile: v.phone, company_size: v.size, business_problem: v.problem }),
         })
-        const data = await res.json().catch(() => ({}))
-        if (!res.ok || data.success !== true) throw new Error('send failed')
+        if (!res.ok) throw new Error('send failed')
         form.reset(); show('sent')
       } catch {
         $('[data-mailto]', dlg).href = 'mailto:' + TO + '?subject=' + encodeURIComponent('NexLoom pilot inquiry from ' + v.name) + '&body=' + encodeURIComponent(body)

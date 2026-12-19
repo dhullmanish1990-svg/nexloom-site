@@ -3,117 +3,305 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src https://formsubmit.co; form-action 'none'; base-uri 'none'; frame-ancestors 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f9fbfa">
 <title>NexLoom: AI negotiation for every supplier</title>
 <meta name="description" content="NexLoom is an AI agent that negotiates supplier quotes by email, inside the rules the buyer sets. Draft for review.">
-<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="icon" type="image/png" href="assets/favicon-64.png">
+<link rel="preload" href="assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="styles.css">
+<dialog id="pilot-dialog" class="pilot-dialog" aria-labelledby="pd-title">
+  <div class="pd-card">
+    <button type="button" class="pd-close" data-close aria-label="Close">&times;</button>
+    <div data-form-view>
+      <h2 id="pd-title">Pilot with NexLoom</h2>
+      <p class="pd-sub">Tell us a little about you and what you want to solve. We reply by email.</p>
+      <form data-pilot-form>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+        <div class="fld"><label for="pf-name">Your name</label><input id="pf-name" name="name" type="text" autocomplete="name" required></div>
+        <div class="fld"><label for="pf-email">Work email</label><input id="pf-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="fld"><label for="pf-phone">Mobile number</label><input id="pf-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" pattern="[0-9+() -]{7,20}" title="Digits, spaces, + ( ) and - only" required></div>
+        <div class="fld"><label for="pf-size">Company size</label>
+          <select id="pf-size" name="size" required>
+            <option value="" disabled selected>Select</option>
+            <option>1 to 10 people</option><option>11 to 50 people</option><option>51 to 200 people</option><option>201 to 1,000 people</option><option>More than 1,000 people</option>
+          </select></div>
+        <div class="fld fld-wide"><label for="pf-problem">Business problem</label><textarea id="pf-problem" name="problem" rows="4" required placeholder="For example: we buy from 200 suppliers and only negotiate with the top 10."></textarea></div>
+        <div class="pd-actions"><button type="submit" class="btn" data-submit>Send inquiry</button><button type="button" class="text-link pd-cancel" data-close>Cancel</button></div>
+        <p class="pd-error" data-error role="alert" hidden></p>
+        <p class="pd-note">Your inquiry goes straight to the NexLoom team. We use your details only to reply to you.</p>
+      </form>
+    </div>
+    <div data-sent-view hidden>
+      <h2>Thank you, we have your inquiry</h2>
+      <p class="pd-sub">The NexLoom team will reply to the email address you gave us.</p>
+      <div class="pd-actions"><button type="button" class="btn" data-close>Close</button></div>
+    </div>
+    <div data-fail-view hidden>
+      <h2>We could not send it just now</h2>
+      <p class="pd-sub">Please try again in a moment, or email us directly at <b>dealiseasyai@gmail.com</b>.</p>
+      <div class="pd-actions"><button type="button" class="btn" data-retry>Try again</button><a class="text-link" data-mailto href="mailto:dealiseasyai@gmail.com">Open my email app</a></div>
+    </div>
+  </div>
+</dialog>
+
+<script src="site.js" defer></script>
 </head>
 <body>
+
+<div class="progress" aria-hidden="true"><i></i></div>
 
 <div class="banner">Early draft for review: wording and numbers are not final. <a href="#feedback">Tell us what you think</a></div>
 
 <header class="nav">
-  <div class="wrap nav-in">
+  <div class="container nav-in">
     <a href="#top" class="brand" aria-label="NexLoom home">
-      <img class="mark" src="assets/nexloom-mark.png" alt="">
-      <img class="word" src="assets/nexloom-wordmark.png" alt="NexLoom">
+      <img class="mark" src="assets/nexloom-mark-sm.png" width="87" height="80" alt="">
+      <img class="word" src="assets/nexloom-wordmark-sm.png" width="267" height="48" alt="NexLoom">
     </a>
-    <nav>
+    <nav class="nav-links" aria-label="Page sections">
       <a href="#problem">Problem</a>
       <a href="#how">How it works</a>
+      <a href="#govern">Governance</a>
       <a href="#control">Control</a>
       <a href="#trust">Trust</a>
-      <a href="#pilot" class="btn small">Pilot with us</a>
     </nav>
+    <a href="mailto:dealiseasyai@gmail.com?subject=NexLoom%20pilot" class="btn btn-quiet" data-pilot>Pilot with us</a>
   </div>
 </header>
 
 <main id="top">
+
+  <!-- 1. the promise: AI for speed and scale, the buyer for every decision -->
   <section class="hero">
-    <div class="wrap hero-in">
+    <div class="container hero-grid">
       <div class="hero-text">
-        <h1>Negotiate every supplier.<br>Keep every decision.</h1>
-        <p class="lead">NexLoom is an AI agent that negotiates supplier quotes by email, inside the rules your buyers set. It stops and asks a human whenever it matters.</p>
+        <h1><span>Negotiate</span> <span>every supplier.</span> <span>Keep every</span> <span>decision.</span></h1>
+        <p class="lead">AI brings the speed and the scale. You set the rules, the limits and the final say.</p>
         <div class="cta">
-          <a href="#pilot" class="btn">Pilot with us</a>
-          <a href="#how" class="btn ghost">See how it works</a>
+          <a href="mailto:dealiseasyai@gmail.com?subject=NexLoom%20pilot" class="btn" data-pilot>Pilot with us</a>
+          <a href="#govern" class="text-link">See how you stay in control</a>
+        </div>
+        <ul class="assure">
+          <li><span class="ai" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span>Your limits are locked before it starts</span></li>
+          <li><span class="ai" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.6"/><path d="M4 20 20 4"/></svg></span><span>A guardrail keeps your target and budget private</span></li>
+          <li><span class="ai" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg></span><span>It stops and asks you when it matters</span></li>
+          <li><span class="ai" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg></span><span>One switch turns the agent off</span></li>
+        </ul>
+      </div>
+
+      <figure class="hero-loom">
+        <div class="stage">
+          <svg class="loom" data-loom viewBox="0 0 520 540" role="img" aria-label="Diagram: the agent negotiates with three suppliers inside a frame that holds your rules, and everything it finds passes a checkpoint where you decide.">
+            <rect data-s="0" class="frame" x="16" y="16" width="488" height="392" rx="28"/>
+            <g class="threads" fill="none" stroke-width="6" stroke-linecap="round">
+              <path data-s="1" pathLength="1" d="M112 92V186"/><path data-s="1" pathLength="1" d="M260 92V186"/><path data-s="1" pathLength="1" d="M408 92V186"/>
+              <path data-s="2" pathLength="1" d="M112 186V280"/><path data-s="2" pathLength="1" d="M260 186V280"/><path data-s="2" pathLength="1" d="M408 186V280"/>
+              <path data-s="2" class="join" pathLength="1" d="M112 280C112 332 260 306 260 352"/><path data-s="2" class="join" pathLength="1" d="M260 280V352"/><path data-s="2" class="join" pathLength="1" d="M408 280C408 332 260 306 260 352"/>
+              <path data-s="3" class="join" pathLength="1" d="M260 352V458"/>
+            </g>
+            <g class="nodes" stroke-width="6">
+              <circle data-s="0" cx="112" cy="92" r="15"/><circle data-s="0" cx="260" cy="92" r="15"/><circle data-s="0" cx="408" cy="92" r="15"/>
+              <circle data-s="1" cx="112" cy="186" r="15"/><circle data-s="1" cx="260" cy="186" r="15"/><circle data-s="1" cx="408" cy="186" r="15"/>
+              <circle data-s="2" cx="112" cy="280" r="15"/><circle data-s="2" cx="260" cy="280" r="15"/><circle data-s="2" cx="408" cy="280" r="15"/>
+            </g>
+            <g class="sparks"><circle class="spark" r="7" cx="0" cy="0"><animateMotion dur="3.6s" begin="0s" repeatCount="indefinite" path="M112 92V280C112 332 260 306 260 352V458" calcMode="linear"/></circle><circle class="spark" r="7" cx="0" cy="0"><animateMotion dur="3.6s" begin="1.2s" repeatCount="indefinite" path="M260 92V280V352V458" calcMode="linear"/></circle><circle class="spark" r="7" cx="0" cy="0"><animateMotion dur="3.6s" begin="2.4s" repeatCount="indefinite" path="M408 92V280C408 332 260 306 260 352V458" calcMode="linear"/></circle></g>
+            <g data-s="3" class="gate"><rect x="226" y="398" width="68" height="20" rx="10"/><rect class="slot" x="244" y="405" width="32" height="6" rx="3"/></g>
+            <g data-s="3" class="decide">
+              <circle class="pulse" cx="260" cy="484" r="26"/>
+              <circle class="core" cx="260" cy="484" r="26"/>
+              <path class="tick" d="M248 485l9 9 17-19"/>
+              <text x="300" y="491">You decide</text>
+            </g>
+          </svg>
+          <span data-s="0" class="chip chip-rules">Your rules</span>
+          <span data-s="2" class="chip chip-guard">Guardrail</span>
+          <span data-s="3" class="chip chip-kill"><i class="mini-sw" aria-hidden="true"></i>Kill switch</span>
+          <span data-s="3" class="chip chip-check">Human checkpoint</span>
+        </div>
+        <figcaption class="loom-cap">The agent works inside your rules. Every decision that matters comes back to you.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 2. why: the long tail -->
+  <section id="problem" class="section problem">
+    <div class="container">
+      <header class="sec-head">
+        <h2 class="reveal">The long tail is where the money hides</h2>
+        <p class="sub reveal">Buyers negotiate their biggest suppliers and accept the first quote from the rest, because there are not enough hours.</p>
+      </header>
+      <ul class="figures">
+        <li class="reveal"><b>~20%</b><span>of spend sits with more than 80% of suppliers</span><i class="meter" style="--v:20%" aria-hidden="true"></i></li>
+        <li class="reveal"><b>4%</b><span>of companies actively manage most of that tail</span><i class="meter" style="--v:4%" aria-hidden="true"></i></li>
+        <li class="reveal"><b>~3%</b><span>average saving reported on AI-negotiated contracts at Walmart</span><i class="meter" style="--v:3%" aria-hidden="true"></i></li>
+      </ul>
+      <p class="src">Sources: Hackett Group 2025 as summarised by Zycus; <a href="https://www.scmr.com/article/agentic-ai-is-turning-long-tail-purchase-orders-into-true-cost-savings">Supply Chain Management Review</a>. Indicative figures.</p>
+    </div>
+  </section>
+
+  <!-- 3. how: four steps, one thread -->
+  <section id="how" class="section how">
+    <div class="container">
+      <header class="sec-head">
+        <h2 class="reveal">From brief to your decision</h2>
+      </header>
+      <ol class="flow">
+        <li class="reveal">
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 200 120"><g fill="none" stroke-linecap="round" stroke-width="5"><path class="a" d="M24 32H176"/><path class="b s1" pathLength="1" d="M24 32H176"/><path class="a" d="M24 60H176"/><path class="b s2" pathLength="1" d="M24 60H176"/><path class="a" d="M24 88H176"/><path class="b s3" pathLength="1" d="M24 88H176"/></g><g class="knob"><circle class="k1" cx="24" cy="32" r="8"/><circle class="k2" cx="24" cy="60" r="8"/><circle class="k3" cx="24" cy="88" r="8"/></g></svg>
+          </div>
+          <span class="ring">1</span>
+          <h3>Set the brief</h3>
+          <p>Target price, tolerance, deadline, rounds, tone and up to three negotiation levers.</p>
+        </li>
+        <li class="reveal">
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 200 120"><g class="bub-s"><rect x="14" y="14" width="118" height="42" rx="14"/><path d="M30 29h70M30 41h46"/></g><g class="bub-n"><rect x="68" y="66" width="118" height="42" rx="14"/><path d="M84 81h70M84 93h46"/></g></svg>
+          </div>
+          <span class="ring">2</span>
+          <h3>NexLoom negotiates</h3>
+          <p>It writes the first email to each supplier, reads every reply and sends a counter, from your own mailbox.</p>
+        </li>
+        <li class="reveal">
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 200 120"><g fill="none" stroke-linecap="round" stroke-width="12"><path class="a c1" pathLength="1" d="M22 30H168"/><path class="a best c2" pathLength="1" d="M22 60H112"/><path class="a c3" pathLength="1" d="M22 90H146"/></g><circle class="mark" cx="112" cy="60" r="9"/></svg>
+          </div>
+          <span class="ring">3</span>
+          <h3>Suppliers just reply</h3>
+          <p>No portal, no login, no integration. Prices and terms are extracted and compared for you.</p>
+        </li>
+        <li class="reveal">
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 200 120"><g class="faint"><circle cx="38" cy="60" r="14"/><circle cx="162" cy="60" r="14"/></g><circle class="halo" cx="100" cy="60" r="44"/><circle class="core" cx="100" cy="60" r="32"/><path class="tick" pathLength="1" d="M84 61l12 12 22-25"/></svg>
+          </div>
+          <span class="ring is-final">4</span>
+          <h3>You decide</h3>
+          <p>Target met, odd price, legal terms, final winner: the agent stops and asks you.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 4. governance: who does what in one negotiation -->
+  <section id="govern" class="section govern">
+    <div class="container">
+      <header class="sec-head">
+        <h2 class="reveal">AI does the work. You hold the controls.</h2>
+        <p class="sub reveal">Follow one negotiation. The agent writes and reads, safeguards enforce your rules, and the last word is always yours.</p>
+      </header>
+
+      <div class="gov-bar reveal">
+        <ul class="legend" aria-label="How to read the diagram">
+          <li><i class="lg lg-you"></i>You</li>
+          <li><i class="lg lg-agent"></i>Agent</li>
+          <li><i class="lg lg-safe"></i>Safeguard</li>
+          <li><i class="lg lg-sup"></i>Supplier</li>
+        </ul>
+        <div class="gov-ctl">
+          <button type="button" class="ctl" data-prev aria-label="Previous step">Back</button>
+          <button type="button" class="ctl ctl-play" data-replay>Replay</button>
+          <button type="button" class="ctl" data-next aria-label="Next step">Next</button>
         </div>
       </div>
-      <img class="hero-logo" src="assets/nexloom-logo.png" alt="NexLoom: weaving intelligent workflows">
+
+      <div class="lanes" data-lanes>
+        <div class="lane lane-you"><b>You</b><span>decide</span></div>
+        <div class="lane lane-agent"><b>NexLoom agent</b><span>executes</span></div>
+        <div class="lane lane-safe"><b>Safeguards</b><span>enforce your rules</span></div>
+        <div class="lane lane-sup"><b>Supplier</b><span>replies</span></div>
+
+        <ol class="events">
+          <li class="ev ev-you is-active" data-lane="you" data-step="0"><button type="button" aria-pressed="true"><span class="node"></span><span class="ev-lane">You</span><span class="ev-title">Set the rules</span></button><p class="ev-desc">Target price, tolerance, deadline, rounds, tone and up to three negotiation levers. The settings lock when the RFQ starts.</p></li>
+          <li class="ev ev-agent" data-lane="agent" data-step="1"><button type="button" aria-pressed="false"><span class="node"></span><span class="ev-lane">NexLoom agent</span><span class="ev-title">Drafts the first email</span></button><p class="ev-desc">NexLoom writes the first email to each supplier, from your own mailbox.</p></li>
+          <li class="ev ev-safe" data-lane="safe" data-step="2"><button type="button" aria-pressed="false"><span class="node"></span><span class="ev-lane">Safeguards</span><span class="ev-title">Checks the draft</span></button><p class="ev-desc">The guardrail blocks any draft that reveals your target, your budget or another supplier’s offer. The send gate checks RFQ status, deadline and recipient, and each message goes out at most once.</p></li>
+          <li class="ev ev-sup" data-lane="sup" data-step="3"><button type="button" aria-pressed="false"><span class="node"></span><span class="ev-lane">Supplier</span><span class="ev-title">Quote arrives</span></button><p class="ev-desc">Supplier: “We can supply at €10.40 per unit, delivered in four weeks.”</p></li>
+          <li class="ev ev-agent" data-lane="agent" data-step="4"><button type="button" aria-pressed="false"><span class="node"></span><span class="ev-lane">NexLoom agent</span><span class="ev-title">Reads and counters</span></button><p class="ev-desc">It extracts the price and terms and answers with one of your levers: “Thank you. Could you offer €9.20 per unit for this quantity?” The same safeguards check the counter before it is sent.</p></li>
+          <li class="ev ev-sup" data-lane="sup" data-step="5"><button type="button" aria-pressed="false"><span class="node"></span><span class="ev-lane">Supplier</span><span class="ev-title">Replies with a condition</span></button><p class="ev-desc">Supplier: “€9.50 works, if you provide a payment guarantee.”</p></li>
+          <li class="ev ev-safe" data-lane="safe" data-step="6"><button type="button" aria-pressed="false"><span class="node"></span><span class="ev-lane">Safeguards</span><span class="ev-title">Payment checkpoint</span></button><p class="ev-desc">Legal and payment-security terms are not the agent’s call. NexLoom stops and asks you.</p></li>
+          <li class="ev ev-you" data-lane="you" data-step="7"><button type="button" aria-pressed="false"><span class="node"></span><span class="ev-lane">You</span><span class="ev-title">You decide</span></button><p class="ev-desc">You choose what happens next. You can take over this supplier or stop the RFQ at any time, and the kill switch turns the agent off for every supplier.</p></li>
+        </ol>
+        <svg class="lane-path" aria-hidden="true"></svg>
+      </div>
+
+      <div class="detail" data-detail aria-live="polite"></div>
+      <p class="note">Example conversation for 5,000 steel brackets, not real supplier data. Your target price is never sent to the supplier.</p>
     </div>
   </section>
 
-  <section id="problem" class="wrap section">
-    <h2>The long tail is where the money hides</h2>
-    <p class="sub">Buyers negotiate their biggest suppliers and accept the first quote from the rest, because there are not enough hours.</p>
-    <div class="stats">
-      <div class="card stat"><b>~20%</b><span>of spend sits with more than 80% of suppliers</span></div>
-      <div class="card stat"><b>4%</b><span>of companies actively manage most of that tail</span></div>
-      <div class="card stat"><b>~3%</b><span>average saving reported on AI-negotiated contracts at Walmart</span></div>
-    </div>
-    <p class="src">Sources: Hackett Group 2025 as summarised by Zycus; <a href="https://www.scmr.com/article/agentic-ai-is-turning-long-tail-purchase-orders-into-true-cost-savings">Supply Chain Management Review</a>. Indicative figures.</p>
-  </section>
+  <!-- 5. control: the rules the buyer holds, and a switch to try -->
+  <section id="control" class="section control">
+    <div class="container control-grid">
+      <div class="control-text">
+        <h2 class="reveal">You set the limits. The agent stays inside them.</h2>
+        <p class="sub reveal">Built for buyers who need control, not a black box.</p>
+        <ol class="rules">
+          <li class="reveal"><span class="phase">Before it starts</span><h3>Rules lock when it starts</h3><p>RFQ settings lock when it starts. Only an admin can change them, and the reason is logged.</p></li>
+          <li class="reveal"><span class="phase">While it runs</span><h3>Your numbers stay private</h3><p>A guardrail blocks any draft that reveals your target, your budget or another supplier’s offer.</p></li>
+          <li class="reveal"><span class="phase">When it matters</span><h3>It asks before it commits</h3><p>It pauses and asks you on: target reached, price jumps, legal or payment-security terms, supplier questions, low confidence, a failed guardrail and more.</p></li>
+          <li class="reveal"><span class="phase">Afterwards</span><h3>Every move stays visible</h3><p>Price trends, supplier phases, round-by-round levers, stop reasons, ranking and a CSV export for every RFQ.</p></li>
+        </ol>
+      </div>
 
-  <section id="how" class="band">
-    <div class="wrap section">
-      <h2>How it works</h2>
-      <div class="steps">
-        <div class="step"><i>1</i><h3>Set the brief</h3><p>Target price, tolerance, deadline, rounds, tone and up to three negotiation levers.</p></div>
-        <div class="step"><i>2</i><h3>NexLoom negotiates</h3><p>It writes the first email to each supplier, reads every reply and sends a counter, from your own mailbox.</p></div>
-        <div class="step"><i>3</i><h3>Suppliers just reply</h3><p>No portal, no login, no integration. Prices and terms are extracted and compared for you.</p></div>
-        <div class="step"><i>4</i><h3>You decide</h3><p>Target met, odd price, legal terms, final winner: the agent stops and asks you.</p></div>
+      <div class="demo reveal" data-demo>
+        <div class="demo-head"><b>Try the controls</b><span>Illustration, nothing is sent</span></div>
+        <ul class="demo-rows">
+          <li><span class="sup-name">Supplier A</span><label class="sw"><input type="checkbox" role="switch" checked data-agent><span class="track" aria-hidden="true"></span><span class="sw-text" data-state-text>Agent replies</span></label></li>
+          <li><span class="sup-name">Supplier B</span><label class="sw"><input type="checkbox" role="switch" checked data-agent><span class="track" aria-hidden="true"></span><span class="sw-text" data-state-text>Agent replies</span></label></li>
+          <li><span class="sup-name">Supplier C</span><label class="sw"><input type="checkbox" role="switch" data-agent><span class="track" aria-hidden="true"></span><span class="sw-text" data-state-text>You reply</span></label></li>
+        </ul>
+        <label class="sw kill"><input type="checkbox" role="switch" checked data-kill><span class="track" aria-hidden="true"></span><span class="sw-text">Kill switch for the whole RFQ</span></label>
+        <p class="demo-status" role="status" data-status>The agent replies to 2 of 3 suppliers.</p>
+        <div class="demo-notes">
+          <div><h3>Take over any supplier</h3><p>Switch any supplier between automatic and manual. Pause, resume or stop an RFQ or a single supplier.</p></div>
+          <div><h3>One switch stops the agent</h3><p>One switch turns the agent off for every supplier at once and makes the whole conversation manual.</p></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="control" class="wrap section">
-    <h2>Built for buyers who need control, not a black box</h2>
-    <div class="grid">
-      <div class="card"><h3>Agent or human, per supplier</h3><p>Switch any supplier between automatic and manual. Pause, resume or stop an RFQ or a single supplier.</p></div>
-      <div class="card"><h3>A kill switch per RFQ</h3><p>One switch turns the agent off for every supplier at once and makes the whole conversation manual.</p></div>
-      <div class="card"><h3>Human checkpoints</h3><p>Target reached, price jumps, legal or payment-security terms, supplier questions, low confidence, failed guardrail and more.</p></div>
-      <div class="card"><h3>Cannot leak your position</h3><p>A guardrail blocks any draft that reveals your target, your budget or another supplier's offer.</p></div>
-      <div class="card"><h3>Locked once started</h3><p>RFQ settings lock when it starts. Only an admin can change them, with a logged reason.</p></div>
-      <div class="card"><h3>Clear results</h3><p>Price trends, supplier phases, round-by-round levers, stop reasons, ranking and a CSV export for every RFQ.</p></div>
+  <!-- 6. trust -->
+  <section id="trust" class="section deep">
+    <div class="container">
+      <header class="sec-head">
+        <h2 class="reveal">Compliance and trust from day one</h2>
+      </header>
+      <ol class="trust">
+        <li class="reveal"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></span><h3>Your data stays yours</h3><p>Every customer’s data is isolated in the database with row-level security. A full audit log records every action.</p></li>
+        <li class="reveal"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg></span><h3>EU-ready</h3><p>Designed for EU hosting and GDPR. AI disclosure aligned with EU AI Act Article&nbsp;50 is on our roadmap.</p></li>
+        <li class="reveal"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/><path d="m15 17 2 2 3.5-4" /></svg></span><h3>No surprise emails</h3><p>A send gate checks RFQ status, deadline and recipient before every email, and each message is sent at most once.</p></li>
+        <li class="reveal"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="m16 10 2.2 2.2L22 8.5"/></svg></span><h3>Transparent to suppliers</h3><p>A human can take over any conversation at any time.</p></li>
+      </ol>
     </div>
   </section>
 
-  <section id="trust" class="band">
-    <div class="wrap section">
-      <h2>Compliance and trust from day one</h2>
-      <div class="grid two">
-        <div class="card"><h3>Your data stays yours</h3><p>Every customer's data is isolated in the database with row-level security. A full audit log records every action.</p></div>
-        <div class="card"><h3>EU-ready</h3><p>Designed for EU hosting and GDPR. AI disclosure aligned with EU AI Act Article 50 is on our roadmap.</p></div>
-        <div class="card"><h3>No surprise emails</h3><p>A send gate checks RFQ status, deadline and recipient before every email, and each message is sent at most once.</p></div>
-        <div class="card"><h3>Transparent to suppliers</h3><p>A human can take over any conversation at any time.</p></div>
-      </div>
-    </div>
+  <!-- 7. who -->
+  <section class="section who">
+    <div class="container"><div class="who-grid">
+      <h2 class="reveal">Who it is for</h2>
+      <p class="reveal">Procurement teams in mid-market manufacturers, distributors and service firms with a handful of buyers and no negotiation tooling.</p>
+    </div></div>
   </section>
 
-  <section class="wrap section">
-    <h2>Who it is for</h2>
-    <p class="sub">Procurement teams in mid-market manufacturers, distributors and service firms with a handful of buyers and no negotiation tooling.</p>
-  </section>
-
-  <section id="pilot" class="pilot">
-    <div class="wrap section">
-      <h2>Pilot with us</h2>
-      <p>Connect a mailbox, run a few live RFQs, and see the savings and the hours saved before you commit.</p>
-      <a class="btn light" href="mailto:dealiseasyai@gmail.com?subject=NexLoom%20pilot">Get in touch</a>
-    </div>
-  </section>
-
-  <section id="feedback" class="wrap section">
-    <h2>Reviewing this page?</h2>
-    <p class="sub">Tell us what is unclear, missing or wrong: the message, the numbers, the product claims, anything.</p>
-    <a class="btn" href="mailto:dealiseasyai@gmail.com?subject=NexLoom%20website%20feedback">Send feedback</a>
-  </section>
 </main>
 
 <footer>
-  <div class="wrap foot">
-    <img src="assets/nexloom-logo.png" alt="NexLoom" height="64">
+  <div class="container">
+    <div id="feedback" class="feedback">
+      <div>
+        <h2>Reviewing this page?</h2>
+        <p>Tell us what is unclear, missing or wrong: the message, the numbers, the product claims, anything.</p>
+      </div>
+      <a class="btn btn-quiet" href="mailto:dealiseasyai@gmail.com?subject=NexLoom%20website%20feedback">Send feedback</a>
+    </div>
+  </div>
+  <div class="container foot">
+    <img src="assets/nexloom-logo-sm.png" width="289" height="192" alt="NexLoom: weaving intelligent workflows">
     <p>&copy; NexLoom. Early draft, shared for review.</p>
   </div>
 </footer>

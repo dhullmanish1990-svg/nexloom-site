@@ -135,16 +135,17 @@
       body = ['Name: ' + v.name, 'Email: ' + v.email, 'Mobile: ' + v.phone, 'Company size: ' + v.size, '', 'Business problem:', v.problem].join('\n')
       btn.disabled = true; btn.textContent = 'Sending...'; err.hidden = true
       const ctl = new AbortController()
-      const timer = setTimeout(() => ctl.abort(), 90000)                                  // never hang on "Sending..."
+      const timer = setTimeout(() => ctl.abort(), 20000)                                  // never hang on "Sending..."
       try {
-        const res = await fetch('https://formsubmit.co/ajax/' + TO, {
+        // Web3Forms access key: public by design (it only allows sending to the mailbox it was created for)
+        const res = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
           signal: ctl.signal,
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ name: v.name, email: v.email, mobile: v.phone, company_size: v.size, business_problem: v.problem, _subject: 'NexLoom pilot inquiry from ' + v.name, _replyto: v.email, _template: 'table' }),
+          body: JSON.stringify({ access_key: '0c86b515-82c9-46f6-a6b1-70353e8b0199', subject: 'NexLoom pilot inquiry from ' + v.name, from_name: 'NexLoom website', name: v.name, email: v.email, mobile: v.phone, company_size: v.size, business_problem: v.problem }),
         })
         const data = await res.json().catch(() => ({}))
-        if (!res.ok || String(data.success) === 'false') throw new Error('send failed')
+        if (!res.ok || data.success !== true) throw new Error('send failed')
         form.reset(); show('sent')
       } catch {
         $('[data-mailto]', dlg).href = 'mailto:' + TO + '?subject=' + encodeURIComponent('NexLoom pilot inquiry from ' + v.name) + '&body=' + encodeURIComponent(body)

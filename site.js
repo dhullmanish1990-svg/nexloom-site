@@ -134,9 +134,12 @@
       if (v._honey) return                                                                // a bot filled the hidden field
       body = ['Name: ' + v.name, 'Email: ' + v.email, 'Mobile: ' + v.phone, 'Company size: ' + v.size, '', 'Business problem:', v.problem].join('\n')
       btn.disabled = true; btn.textContent = 'Sending...'; err.hidden = true
+      const ctl = new AbortController()
+      const timer = setTimeout(() => ctl.abort(), 90000)                                  // never hang on "Sending..."
       try {
         const res = await fetch('https://formsubmit.co/ajax/' + TO, {
           method: 'POST',
+          signal: ctl.signal,
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({ name: v.name, email: v.email, mobile: v.phone, company_size: v.size, business_problem: v.problem, _subject: 'NexLoom pilot inquiry from ' + v.name, _replyto: v.email, _template: 'table' }),
         })
@@ -146,7 +149,7 @@
       } catch {
         $('[data-mailto]', dlg).href = 'mailto:' + TO + '?subject=' + encodeURIComponent('NexLoom pilot inquiry from ' + v.name) + '&body=' + encodeURIComponent(body)
         show('fail')
-      } finally { btn.disabled = false; btn.textContent = 'Send inquiry' }
+      } finally { clearTimeout(timer); btn.disabled = false; btn.textContent = 'Send inquiry' }
     })
   }
 

@@ -1,24 +1,38 @@
-/* NexLoom review site: the only script. No libraries, no network calls.
-   1. the hero lattice weaves itself inside the frame of "your rules"
+/* NexLoom review site: the only script. No libraries; the only network call is the pilot inquiry form.
+   1. the mobile menu and the active nav link
    2. the governance timeline: four lanes, eight steps, click any step (it plays once when it scrolls into view)
-   3. the control switches (an illustration), section reveals, the active nav link and the progress thread
-   Content first: without this file the page is complete, the timeline is a plain list and the diagram shows its finished state. */
+   3. the pilot inquiry form (dialog) and the control switches (an illustration)
+   4. the supplier tricks (tabs), the savings sliders, and sections that arrive on scroll
+   Content first: without this file the page is complete and the timeline is a plain list. */
 (() => {
   const doc = document
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
   const $ = (sel, root = doc) => root.querySelector(sel)
   const $$ = (sel, root = doc) => Array.from(root.querySelectorAll(sel))
 
-  // ── 1. the hero lattice ────────────────────────────────────────────────
-  const hero = $('.hero-loom')
-  if (hero) {
-    const set = (n) => $$('[data-s]', hero).forEach((el) => el.classList.toggle('on', Number(el.dataset.s) <= n))
-    if (reduce) set(3)
-    else {
-      set(-1)
-      ;[0, 1, 2, 3].forEach((n) => setTimeout(() => set(n), 250 + n * 1000))
-      setTimeout(() => hero.classList.add('is-live'), 4400)       // then it keeps working, in a loop
+  // ── 1. mobile menu and active link ─────────────────────────────────────
+  const burger = $('.burger'), menu = $('#menu')
+  if (burger && menu) {
+    const setMenu = (open) => {
+      menu.classList.toggle('is-open', open)
+      burger.setAttribute('aria-expanded', String(open))
+      burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu')
     }
+    burger.addEventListener('click', () => setMenu(!menu.classList.contains('is-open')))
+    $$('a', menu).forEach((a) => a.addEventListener('click', () => setMenu(false)))
+    doc.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false) })
+  }
+  const links = $$('.links a')
+  if ('IntersectionObserver' in window) {
+    const map = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]))
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return
+        links.forEach((a) => a.classList.remove('is-on'))
+        const a = map.get(e.target.id); if (a) a.classList.add('is-on')
+      })
+    }, { rootMargin: '-45% 0px -50% 0px' })
+    map.forEach((_, id) => { const el = doc.getElementById(id); if (el) io.observe(el) })
   }
 
   // ── 2. the governance timeline ─────────────────────────────────────────
@@ -116,7 +130,7 @@
     }
   }
 
-  // ── the pilot inquiry form: opens a dialog and posts the inquiry straight to the NexLoom mailbox ─
+  // ── 3a. the pilot inquiry form: opens a dialog and posts the inquiry straight to the NexLoom mailbox ─
   const dlg = $('#pilot-dialog')
   if (dlg && typeof dlg.showModal === 'function') {
     const TO = 'dealiseasyai@gmail.com'
@@ -153,63 +167,95 @@
     })
   }
 
-  // ── 3. the control switches: an illustration, it sends nothing ─────────
+  // ── 3b. the control switches: an illustration, it sends nothing ────────
   const demo = $('[data-demo]')
   if (demo) {
-    const rows = $$('[data-agent]', demo)
-    const kill = $('[data-kill]', demo)
-    const status = $('[data-status]', demo)
+    const rows = $$('[data-agent]', demo), kill = $('[data-kill]', demo), status = $('[data-status]', demo)
     const update = () => {
       const off = !kill.checked
-      demo.classList.toggle('is-killed', off)
+      demo.classList.toggle('is-off', off)
       rows.forEach((input) => {
         input.disabled = off
-        $('[data-state-text]', input.closest('label')).textContent = !off && input.checked ? 'Agent replies' : 'You reply'
+        $('[data-state]', input.closest('label')).textContent = !off && input.checked ? 'Agent replies' : 'You reply'
       })
       const on = off ? 0 : rows.filter((r) => r.checked).length
       status.textContent = off
-        ? 'Kill switch is off: the whole conversation is manual and you reply to every supplier.'
+        ? 'The agent is off: you reply to every supplier.'
         : `The agent replies to ${on} of ${rows.length} suppliers.${on < rows.length ? ' You reply to the rest.' : ''}`
     }
     demo.addEventListener('change', update)
     update()
   }
 
-  // ── reveals, nav and progress ──────────────────────────────────────────
-  const reveals = $$('.reveal')
-  const showAll = () => reveals.forEach((el) => el.classList.add('in'))
-  if (reduce || !('IntersectionObserver' in window)) showAll()
-  else {
-    reveals.forEach((el) => {
-      const siblings = Array.from(el.parentElement.children).filter((c) => c.classList.contains('reveal'))
-      el.style.setProperty('--i', String(Math.max(0, siblings.indexOf(el))))
-    })
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } })
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 })
-    reveals.forEach((el) => io.observe(el))
-    setTimeout(showAll, 4000)                     // a failsafe: never leave content hidden
-  }
-
-  const links = $$('.nav-links a')
-  if ('IntersectionObserver' in window) {
-    const sections = links.map((a) => $(a.getAttribute('href'))).filter(Boolean)
-    const nav = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (!e.isIntersecting) return
-        links.forEach((a) => (a.getAttribute('href') === `#${e.target.id}` ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')))
+  // ── 4a. the supplier tricks: the articles become the panels of a tab list ──
+  const tricks = $('[data-tricks]')
+  if (tricks) {
+    const bar = $('[data-tabs]', tricks), panels = $$('.tk', tricks)
+    bar.setAttribute('role', 'tablist')
+    bar.setAttribute('aria-label', 'Supplier moves')
+    const pick = (i, focus) => {
+      tabs.forEach((t, n) => { t.setAttribute('aria-selected', String(n === i)); t.tabIndex = n === i ? 0 : -1 })
+      panels.forEach((p, n) => { p.classList.toggle('is-on', n === i); p.classList.remove('play') })
+      void panels[i].offsetWidth                                 // restart the animation when the same or another move is picked
+      panels[i].classList.add('play')
+      if (focus) tabs[i].focus()
+    }
+    const tabs = panels.map((p, i) => {
+      const b = doc.createElement('button')
+      b.type = 'button'; b.id = `tab-${p.id}`; b.textContent = p.dataset.tab
+      b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', p.id)
+      p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', b.id); p.tabIndex = 0
+      b.addEventListener('click', () => pick(i))
+      b.addEventListener('keydown', (e) => {
+        const to = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: panels.length - 1 }[e.key]
+        if (to === undefined) return
+        e.preventDefault(); pick((to + panels.length) % panels.length, true)
       })
-    }, { rootMargin: '-40% 0px -55% 0px' })
-    sections.forEach((s) => nav.observe(s))
+      bar.append(b)
+      return b
+    })
+    tricks.classList.add('is-tabs')
+    pick(0)
   }
 
-  const root = doc.documentElement
-  let ticking = false
-  const progress = () => {
-    ticking = false
-    const max = root.scrollHeight - innerHeight
-    root.style.setProperty('--p', max > 0 ? Math.min(1, scrollY / max).toFixed(4) : '0')
+  // ── 4b. the savings sliders: the visitor's own numbers, nothing is sent ──
+  const calc = $('[data-calc]')
+  if (calc) {
+    const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })
+    const val = (id) => Number($(id, calc).value)
+    const out = (name, text) => { $(`[data-o="${name}"]`, calc).textContent = text }
+    const update = () => {
+      const spend = val('#c-spend') * 1e6, share = val('#c-share'), rate = val('#c-rate')
+      out('spend', usd.format(spend)); out('share', share + '%'); out('rate', rate + '%')
+      out('total', usd.format(spend * share / 100 * rate / 100))
+      $('#c-spend', calc).setAttribute('aria-valuetext', usd.format(spend))
+    }
+    calc.addEventListener('input', update)
+    calc.addEventListener('submit', (e) => e.preventDefault())
+    update()
   }
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(progress) } }, { passive: true })
-  progress()
+
+  // ── 4c. arrive on scroll, once; the three test figures count up ────────
+  if (!reduce && 'IntersectionObserver' in window) {
+    const count = (el) => {
+      const end = Number(el.dataset.count), t0 = performance.now()
+      const step = (t) => {
+        const k = Math.min(1, Math.max(0, (t - t0) / 900))
+        el.textContent = Math.round(end * (1 - (1 - k) ** 3)).toLocaleString('en-US') + (el.dataset.suffix || '')
+        if (k < 1) requestAnimationFrame(step)
+      }
+      requestAnimationFrame(step)
+    }
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return
+      io.unobserve(e.target)
+      e.target.classList.add('in')
+      $$('[data-count]', e.target).forEach(count)
+      if (e.target === tricks) { const on = $('.tk.is-on', tricks); on.classList.remove('play'); void on.offsetWidth; on.classList.add('play') }
+    }), { threshold: 0.15 })
+    $$('.sec-head, .stats, .grid3, .grid4, .steps, .pipe, .tested, .calc, .demo, .faq-list, [data-tricks]').forEach((el) => {
+      if (el.getBoundingClientRect().top < innerHeight) return   // already on the screen: leave it
+      el.classList.add('rv'); io.observe(el)
+    })
+  }
 })()

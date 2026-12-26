@@ -1,11 +1,13 @@
-﻿# NexLoom review site (static, GitHub Pages)
+# NexLoom website (static, GitHub Pages)
 
-Plain HTML, CSS and one small script (`site.js`), no build step and no libraries. `noindex` is set so search engines skip it while it is a review draft.
+Plain HTML, one stylesheet (`styles.css`) and one small script (`site.js`), no build step and no libraries. `noindex` is still set, so search engines skip the site: remove the `robots` line in `index.html` to launch it.
 
 - Preview: run `python -m http.server 8000` here and visit http://localhost:8000 (opening `index.html` directly also works, only the font preload is skipped).
-- Design: the logo's node lattice ("the loom") weaves in the hero and follows the four chapters of "How it works". Colours, type scale and spacing are tokens in `tokens.css`; the page itself is `styles.css`.
-- Fonts (Space Grotesk, Inter) are bundled in `assets/fonts` with their licences: no call to a font service.
+- Design: logo greens plus one amber accent that marks the moments where the human decides. Colours, type scale and spacing are variables at the top of `styles.css`.
+- Font (Plus Jakarta Sans) is bundled in `assets/fonts` with its licence: no call to a font service.
 - Without JavaScript or with reduced motion the page is complete: the diagram shows its finished state and nothing is hidden.
-- The "Try the idea" switches and the example conversation are illustrations, not product data. Nothing is sent anywhere.
-- Contact address (Get in touch, Send feedback) is set in `index.html`.
+- "Try to trick it", the control switches and the example conversation are illustrations, not product data. The savings sliders calculate in the browser. None of them sends anything.
+- The pilot form is sent through Formspree. Visits are counted with Umami (no cookies).
+- Claims: write only what the product does today, and check it in the code first. The agent never names a price of its own and writes in US dollars, so the examples must not show otherwise.
+- Contact address is set in `index.html`.
 - Publish: push this folder to a GitHub repo and turn on Pages (Settings, Pages, branch `main`, folder `/ (root)`). The page is public to anyone with the link.
